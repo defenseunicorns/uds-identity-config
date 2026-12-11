@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.34.0](https://github.com/defenseunicorns/uds-identity-config/compare/v0.33.0...v0.34.0) (2026-12-11)
+
+
+### Features
+
+* add live password feedback ([#965](https://github.com/defenseunicorns/uds-identity-config/issues/965)) ([f25c4f6](https://github.com/defenseunicorns/uds-identity-config/commit/f25c4f6897db30cc8c1908e63820254cce6f54a8))
+
+
+### Miscellaneous
+
+* **deps:** update all dependencies ([#983](https://github.com/defenseunicorns/uds-identity-config/issues/983)) ([41af124](https://github.com/defenseunicorns/uds-identity-config/commit/41af124f44457d5635f212570b1f4d31df15d0cb))
+* **deps:** update all dependencies ([#986](https://github.com/defenseunicorns/uds-identity-config/issues/986)) ([c52bdb4](https://github.com/defenseunicorns/uds-identity-config/commit/c52bdb486576146f022ae0c18d5af197fa9cbb31))
+
 ## [0.33.0](https://github.com/defenseunicorns/uds-identity-config/compare/v0.32.7...v0.33.0) (2026-11-23)
 
 
