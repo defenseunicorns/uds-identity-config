@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.35.0](https://github.com/defenseunicorns/uds-identity-config/compare/v0.34.0...v0.35.0) (2026-12-17)
+
+
+### ⚠ BREAKING CHANGES
+
+* **keycloak:** Remove protocol mappers targeting nonce before upgrading. Keycloak manages nonce internally.
+
+### Bug Fixes
+
+* **keycloak:** align protected token claims with Keycloak ([4fdcc44](https://github.com/defenseunicorns/uds-identity-config/commit/4fdcc444f9545b5c30be2a8e7f2cf1f849c694e3))
+
 ## [0.34.0](https://github.com/defenseunicorns/uds-identity-config/compare/v0.33.0...v0.34.0) (2026-12-15)
 
 
