@@ -30,7 +30,8 @@ class ProtocolMapperPolicyTest {
 
     @TestFactory
     Stream<DynamicTest> rejectsProtectedClaimsAfterDecodingPath() {
-        return Stream.of("sub", "realm_access.roles", "s\\ub", "r\\esource_access.admin.roles")
+        return Stream.of("jti", "typ", "iat", "exp", "iss", "scope", "nonce", "session_state",
+                        "i\\ss", "nonce.value", "s\\ession_state.value")
                 .map(claim -> DynamicTest.dynamicTest(claim, () -> {
                     // given
                     var mapper = mapperWithClaim(claim);
@@ -41,8 +42,9 @@ class ProtocolMapperPolicyTest {
     }
 
     @TestFactory
-    Stream<DynamicTest> allowsCustomClaimPaths() {
-        return Stream.of("custom.profile", "custom\\.profile")
+    Stream<DynamicTest> allowsUnprotectedClaimPaths() {
+        return Stream.of("sub", "s\\ub", "aud", "azp", "nbf", "sid", "realm_access.roles",
+                        "resource_access.admin.roles", "custom.profile", "custom\\.profile")
                 .map(claim -> DynamicTest.dynamicTest(claim, () -> {
                     // given
                     var mapper = mapperWithClaim(claim);
