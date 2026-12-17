@@ -20,6 +20,7 @@ import org.keycloak.protocol.oidc.mappers.SHA256PairwiseSubMapper;
 import org.keycloak.protocol.saml.mappers.RoleListMapper;
 import org.keycloak.protocol.saml.mappers.UserAttributeStatementMapper;
 import org.keycloak.protocol.saml.mappers.UserPropertyAttributeStatementMapper;
+import org.keycloak.representations.IDToken;
 import org.keycloak.representations.idm.ProtocolMapperRepresentation;
 import org.keycloak.services.clientpolicy.ClientPolicyException;
 import org.keycloak.services.clientpolicy.context.admin.ClientProtocolMapperContext;
@@ -50,9 +51,14 @@ final class ProtocolMapperPolicy {
             org.keycloak.protocol.oidc.mappers.GroupMembershipMapper.PROVIDER_ID
     );
 
+    /**
+     * Keep this list in sync with Keycloak's non-modifiable ID and access token claims.
+     * Reject mappings Keycloak would ignore at token issuance without blocking supported mappings such as {@code sub}.
+     *
+     * @see <a href="https://github.com/keycloak/keycloak/blob/26.8.3/services/src/main/java/org/keycloak/protocol/oidc/mappers/OIDCAttributeMapperHelper.java#L131-L143">Keycloak token claim setters</a>
+     */
     private static final Set<String> PROTECTED_TOKEN_CLAIMS = Set.of(
-            "sub", "iss", "aud", "azp", "exp", "iat", "nbf", "jti", "typ", "scope", "sid",
-            "session_state", "realm_access", "resource_access"
+            "jti", "typ", "iat", "exp", "iss", "scope", IDToken.NONCE, IDToken.SESSION_STATE
     );
 
     /** Prevents construction of this stateless helper. */

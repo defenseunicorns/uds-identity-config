@@ -225,7 +225,7 @@ public class UDSClientPolicyPermissionsExecutorTest {
         ClientRepresentation proposed = new ClientRepresentation();
         proposed.setClientId("created-client");
         proposed.setProtocolMappers(List.of(
-                mapperWithClaim("custom.profile"), mapperWithClaim("r\\esource_access.admin.roles")));
+                mapperWithClaim("custom.profile"), mapperWithClaim("n\\once.value")));
         when(context.getProposedClientRepresentation()).thenReturn(proposed);
 
         assertThrows(ClientPolicyException.class, () -> executor.executeOnEvent(context));
@@ -239,13 +239,13 @@ public class UDSClientPolicyPermissionsExecutorTest {
         when(operator.getClientId()).thenReturn("uds-operator");
         ProtocolMapperModel existing = new ProtocolMapperModel();
         existing.setProtocolMapper(UserAttributeStatementMapper.PROVIDER_ID);
-        existing.setConfig(java.util.Map.of("claim.name", "sub"));
+        existing.setConfig(java.util.Map.of("claim.name", "iss"));
         when(context.getExistingProtocolMapper()).thenReturn(existing);
         when(context.getProposedProtocolMapper()).thenReturn(mapperWithClaim("custom.profile"));
 
         assertDoesNotThrow(() -> executor.executeOnEvent(context));
 
-        when(context.getProposedProtocolMapper()).thenReturn(mapperWithClaim("s\\ub"));
+        when(context.getProposedProtocolMapper()).thenReturn(mapperWithClaim("i\\ss"));
         assertThrows(ClientPolicyException.class, () -> executor.executeOnEvent(context));
     }
 
